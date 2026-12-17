@@ -1,5 +1,5 @@
 # R CMD check on every push.
-# On the main branch the package is additionally published to shinyapps.io.
+# On the default branch the package is additionally published to shinyapps.io.
 #
 # Needed repository settings (Settings > Secrets and variables > Actions):
 #   variable SHINYAPPSIONAME   - shinyapps.io account name
@@ -40,7 +40,7 @@ jobs:
 
   deploy:
     needs: check
-    if: github.ref == 'refs/heads/main'
+    if: github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
     concurrency:
       group: shinyapps-deploy
