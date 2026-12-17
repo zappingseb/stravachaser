@@ -1,0 +1,89 @@
+# R CMD check on every push.
+# On the main branch the package is additionally published to shinyapps.io.
+#
+# Needed repository settings (Settings > Secrets and variables > Actions):
+#   variable SHINYAPPSIONAME   - shinyapps.io account name
+#   variable SHINYAPPSIOKEY    - shinyapps.io token
+#   secret   SHINYAPPSIOSECRET - shinyapps.io secret
+name: build
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
+      R_KEEP_PKG_SOURCE: yes
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: release
+          use-public-rspm: true
+
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          extra-packages: any::rcmdcheck
+          needs: check
+
+      - uses: r-lib/actions/check-r-package@v2
+        with:
+          args: 'c("--no-manual")'
+          error-on: '"error"'
+
+  deploy:
+    needs: check
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: shinyapps-deploy
+      cancel-in-progress: false
+    env:
+      GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
+      SHINYAPPS_NAME: ${{ vars.SHINYAPPSIONAME }}
+      SHINYAPPS_TOKEN: ${{ vars.SHINYAPPSIOKEY }}
+      SHINYAPPS_SECRET: ${{ secrets.SHINYAPPSIOSECRET }}
+      PKG_REF: ${{ github.repository }}@${{ github.sha }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: release
+          use-public-rspm: true
+
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          extra-packages: any::rsconnect, any::remotes
+
+      # shinyapps.io rebuilds every package from its source, so the package
+      # has to be installed from GitHub (not from the local checkout).
+      - name: Install stravachaser from GitHub
+        run: remotes::install_github(Sys.getenv("PKG_REF"), upgrade = "never", dependencies = FALSE)
+        shell: Rscript {0}
+
+      - name: Deploy to shinyapps.io
+        run: |
+          rsconnect::setAccountInfo(
+            name = Sys.getenv("SHINYAPPS_NAME"),
+            token = Sys.getenv("SHINYAPPS_TOKEN"),
+            secret = Sys.getenv("SHINYAPPS_SECRET")
+          )
+          app <- file.path(tempdir(), "stravachaserapp")
+          dir.create(app)
+          writeLines(c("library(stravachaser)", "stravachaser::launchApp()"), file.path(app, "app.R"))
+          rsconnect::deployApp(
+            appDir = app,
+            appName = "stravachaserapp",
+            account = Sys.getenv("SHINYAPPS_NAME"),
+            forceUpdate = TRUE,
+            launch.browser = FALSE
+          )
+        shell: Rscript {0}

@@ -65,6 +65,45 @@ body .navbar-default .navbar-nav>.active>a, .navbar-default .navbar-nav>.active>
 }
 
 
+/* Slider styling for shiny >= 1.6 (ionRangeSlider 2.3: ".irs--shiny" skin, ".irs-handle" instead of ".irs-slider") */
+.irs--shiny .irs-bar {
+    background: #fc4c03;
+    border-top: 1px solid #242424;
+    border-bottom: 1px solid #242424;
+}
+.irs--shiny .irs-bar--single {
+    border-left: 1px solid #242424;
+    border-radius: 0;
+}
+.irs--shiny .irs-line {
+    border-radius: 0;
+    border-color: #242424;
+    background: #efefef;
+}
+.irs--shiny .irs-handle {
+    border-radius: 0;
+    box-shadow: none;
+    background-color: #efefef;
+    border: 1px solid #d17960;
+}
+.irs--shiny .irs-handle.single {
+    border-color: #000000;
+}
+.irs--shiny .irs-handle:hover,
+.irs--shiny .irs-handle.state_hover,
+.irs--shiny .irs-handle:active {
+    background-color: #dedede;
+}
+.irs--shiny .irs-single {
+    background: #fc4c02;
+    border-radius: 0;
+}
+.irs--shiny .irs-from,
+.irs--shiny .irs-to {
+    background: #f66b41;
+    border-radius: 0;
+}
+
 span.irs-bar {
     background: #fc4c03;
     border-top: 1px solid #242424;

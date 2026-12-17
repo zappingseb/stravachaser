@@ -184,9 +184,47 @@ img.about.image.right {
 .about > :nth-child(3) {
   max-width: 50em; /* 20% x 300px */
 }
+.about-me {
+	display: flex;
+	gap: 2em;
+	align-items: flex-start;
+	text-align: left;
+	margin-bottom: 3em;
+	padding-bottom: 2em;
+	border-bottom: 1px solid rgba(128, 128, 128, 0.4);
+}
+.about-me-avatar {
+	width: 140px;
+	height: 140px;
+	border-radius: 50%;
+	object-fit: cover;
+	flex-shrink: 0;
+	margin-top: 1.5em;
+}
+.about-me-links a {
+	margin-right: 1.5em;
+	font-weight: bold;
+	white-space: nowrap;
+}
+.about-me-links a i {
+	margin-right: 0.4em;
+}
+@media (max-width: 600px) {
+	.about-me {
+		flex-direction: column;
+		align-items: center;
+	}
+	.about-me-avatar {
+		margin-top: 0;
+	}
+}
+/* Keep the map (incl. its zoom buttons, z-index 1000) below the race settings panel */
+.city-map .leaflet-container {
+	z-index: 0;
+}
 /* Material Switch */
 
-.city-map .material-switch > label::before {
+.city-map .material-switch > label.switch::before {
     background: rgb(103, 96, 93);
     box-shadow: inset 0px 0px 10px rgb(80, 73, 70);
     border-radius: 8px;
@@ -199,7 +237,7 @@ img.about.image.right {
     width: 40px;
 }
 
-.city-map .material-switch > label::after {
+.city-map .material-switch > label.switch::after {
     background: rgb(107, 103, 103);
     border-radius: 16px;
     box-shadow: 0px 0px 5px rgba(97, 88, 88, 0.3);
@@ -213,12 +251,12 @@ img.about.image.right {
     width: 24px;
 }
 
-.city-map .material-switch > input[type="checkbox"]:checked + label::before {
+.city-map .material-switch > input[type="checkbox"]:checked + label.switch::before {
     background: #ff5710;
     opacity: 0.5;
 }
 
-.city-map .material-switch > input[type="checkbox"]:checked + label::after {
+.city-map .material-switch > input[type="checkbox"]:checked + label.switch::after {
     background: #fc4c02;
     left: 20px;
 }

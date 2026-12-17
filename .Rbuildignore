@@ -1,5 +1,5 @@
 ^codecov\.yml$
-^\.travis\.yml$
+^\.github$
 ^_dev
 ^_dev/*
 ^_dev/*.*
@@ -13,4 +13,4 @@
 ^_dev_data/*.*
 ^.*\.Rproj$
 ^\.Rproj\.user$
-^.travis.yml
+^\.github/.*

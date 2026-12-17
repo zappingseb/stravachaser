@@ -10,6 +10,36 @@ about <- function(id){
       div(HTML("&nbsp;")),
       fluidRow(
         column(12,
+               div(class="about-me",
+                   tags$img(class="about-me-avatar",
+                            src="https://engel-wolf.com/wp-content/plugins/sew-claude-about/img/avatar.jpg",
+                            alt="Sebastian Engel-Wolf"),
+                   div(class="about-me-text",
+                       tags$h2("About me"),
+                       tags$p(class="about-me-links",
+                              tags$a(href="https://linkedin.com/in/zappingseb", target="_blank", rel="noopener",
+                                     icon("linkedin"), "LinkedIn"),
+                              tags$a(href="https://engel-wolf.com", target="_blank", rel="noopener",
+                                     icon("globe"), "engel-wolf.com")
+                       ),
+                       tags$p("Lacking skills like fluent French, Vue.js and patience I made my way becoming a
+                         software developer and founder. My favorite work lies in the intersection between
+                         Front End and Back end while keeping a good mood in the teams, managing communication
+                         and ensuring plenty of exchange."),
+                       tags$p("Currently, I\u2019m a team lead at Censhare. I contribute to a platform managing
+                         digital assets of every kind with customers in all fields of publishing, e-commerce and
+                         large customer goods. Thereby I am ensuring that the Front End\u2019s needs are
+                         represented in our APIs. My second focus is the automatic testing and deployment of
+                         all our apps and Back End packages."),
+                       tags$p("Previously, I had the privilege of building an E-Commerce returns platform,
+                         software for medical diagnostics and being a speaker at diverse conferences on the
+                         topic of reproducibility in Open Source Software."),
+                       tags$p("In my spare time, I\u2019m usually at the playground with my two daughters or
+                         hiking up a mountain, often with one of them on my back. When I\u2019m not outdoors,
+                         you\u2019ll find me wearing headphones, listening to UK Jazz\u2014especially from
+                         the TruThoughts label.")
+                   )
+               ),
                tags$h2("How can cities race against each other?"),
                HTML("<p><b>Please upvote this app at: </b><a href='https://community.rstudio.com/t/shiny-contest-submission-city-cycle-race-with-strava-compare-the-cycling-speed-of-cities/25112'>R Shiny Contest</a> if you like it</p>"),
                column(12,
@@ -56,34 +86,34 @@ about <- function(id){
                             
                             <tr>
                               <td>Average speed per segment</td><td> ",
-                all_data_table_strava %>% select(average) %>% mutate(average = as.numeric(average)) %>%
+                stravachaser::all_data_table_strava %>% select(average) %>% mutate(average = as.numeric(average)) %>%
                   filter(!is.na(average)) %>% filter(average > 0) %>% filter(average < 100) %>%
                   summarise(average = mean(average)) %>% round(2) %>% as.character(),
                           " km/h</td>
                            </tr>
                             <tr>
                               <td>Average <b>speed</b> per segment (men)</td><td> ",
-                all_data_table_strava %>% select(average_M) %>% mutate(average = as.numeric(average_M)) %>%
+                stravachaser::all_data_table_strava %>% select(average_M) %>% mutate(average = as.numeric(average_M)) %>%
                   filter(!is.na(average)) %>% filter(average > 0) %>% filter(average < 100) %>% 
                   summarise(average = mean(average)) %>% round(2) %>% as.character(),
                           " km/h</td>
                            </tr>
                             <tr>
                               <td>Average speed per segment (women)</td><td> ",
-                all_data_table_strava %>% select(average_F) %>% mutate(average = as.numeric(average_F)) %>%
+                stravachaser::all_data_table_strava %>% select(average_F) %>% mutate(average = as.numeric(average_F)) %>%
                   filter(!is.na(average)) %>% filter(average > 0) %>% filter(average < 100) %>% 
                   summarise(average = mean(average)) %>% round(2) %>% as.character(),
                           " km/h</td>
                            </tr>
                             <tr>
                               <td>Average <b>length</b> of a segment</td><td> ",
-                all_data_table_strava %>% select(distance) %>% mutate(distance = as.numeric(distance)) %>%
+                stravachaser::all_data_table_strava %>% select(distance) %>% mutate(distance = as.numeric(distance)) %>%
                   filter(!is.na(distance)) %>% filter(distance > 0) %>%
                   summarise(distance = mean(distance)) %>% round(2) %>% as.character(),
                           " m</td>
                            </tr>
                             <tr>
-                              <td>Variables measured per segment</td><td> ",dim(all_data_table_strava)[2],"</td>
+                              <td>Variables measured per segment</td><td> ",dim(stravachaser::all_data_table_strava)[2],"</td>
                            </tr>
                   </table>
   

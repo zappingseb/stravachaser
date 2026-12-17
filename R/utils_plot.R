@@ -118,7 +118,7 @@ segment_map <- function(
     mutate( color = map2color(average, heat.colors(200)))
   
   leaflet(options = leafletOptions(dragging = FALSE, tap = FALSE)) %>%
-    addProviderTiles(leaflet::providers$Stamen.TonerLite,
+    addProviderTiles(leaflet::providers$Esri.WorldGrayCanvas,
                      options = providerTileOptions(noWrap = TRUE)
     ) %>%
     setView(lat = marker_list$'lat',lng = marker_list$'lon', zoom = zoom) %>%

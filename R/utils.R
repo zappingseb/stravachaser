@@ -4,7 +4,7 @@
 #'  containing a list of points from where the distance shall be calculated
 #' @param points_to \code{data.frame} A data frame with a 'lng' at 'lat' column
 #'  with just a single point that the distance shall be calculated to
-#' @import RANN rgdal tibble
+#' @import RANN tibble
 #' @importFrom sp proj4string coordinates spTransform CRS
 #' @details 
 #' 
