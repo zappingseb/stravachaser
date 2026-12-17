@@ -218,6 +218,11 @@ img.about.image.right {
 		margin-top: 0;
 	}
 }
+/* Shiny busy indicators (spinner on recalculating outputs, pulse bar on top) in STRAVA orange */
+:root {
+	--shiny-spinner-color: #fc4c02;
+	--shiny-pulse-background: #fc4c02;
+}
 /* Keep the map (incl. its zoom buttons, z-index 1000) below the race settings panel */
 .city-map .leaflet-container {
 	z-index: 0;
