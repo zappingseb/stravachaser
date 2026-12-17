@@ -61,7 +61,8 @@ jobs:
 
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          extra-packages: any::rsconnect, any::remotes
+          # cpp11 is a build-time dependency that rsconnect's dependency snapshot insists on
+          extra-packages: any::rsconnect, any::remotes, any::cpp11
 
       # shinyapps.io rebuilds every package from its source, so the package
       # has to be installed from GitHub (not from the local checkout).
