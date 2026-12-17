@@ -1,4 +1,4 @@
-[![Build Status](https://travis-ci.org/zappingseb/stravachaser.svg?branch=master)](https://travis-ci.org/zappingseb/stravachaser)
+[![build](https://github.com/zappingseb/stravachaser/actions/workflows/build.yml/badge.svg)](https://github.com/zappingseb/stravachaser/actions/workflows/build.yml)
 
 # City Cycle Race (stravachaser) - Compare the cycling speed of cities
 
