@@ -86,34 +86,26 @@ about <- function(id){
                             
                             <tr>
                               <td>Average speed per segment</td><td> ",
-                stravachaser::all_data_table_strava %>% select(average) %>% mutate(average = as.numeric(average)) %>%
-                  filter(!is.na(average)) %>% filter(average > 0) %>% filter(average < 100) %>%
-                  summarise(average = mean(average)) %>% round(2) %>% as.character(),
+                about_statistics$average,
                           " km/h</td>
                            </tr>
                             <tr>
                               <td>Average <b>speed</b> per segment (men)</td><td> ",
-                stravachaser::all_data_table_strava %>% select(average_M) %>% mutate(average = as.numeric(average_M)) %>%
-                  filter(!is.na(average)) %>% filter(average > 0) %>% filter(average < 100) %>% 
-                  summarise(average = mean(average)) %>% round(2) %>% as.character(),
+                about_statistics$average_M,
                           " km/h</td>
                            </tr>
                             <tr>
                               <td>Average speed per segment (women)</td><td> ",
-                stravachaser::all_data_table_strava %>% select(average_F) %>% mutate(average = as.numeric(average_F)) %>%
-                  filter(!is.na(average)) %>% filter(average > 0) %>% filter(average < 100) %>% 
-                  summarise(average = mean(average)) %>% round(2) %>% as.character(),
+                about_statistics$average_F,
                           " km/h</td>
                            </tr>
                             <tr>
                               <td>Average <b>length</b> of a segment</td><td> ",
-                stravachaser::all_data_table_strava %>% select(distance) %>% mutate(distance = as.numeric(distance)) %>%
-                  filter(!is.na(distance)) %>% filter(distance > 0) %>%
-                  summarise(distance = mean(distance)) %>% round(2) %>% as.character(),
+                about_statistics$distance,
                           " m</td>
                            </tr>
                             <tr>
-                              <td>Variables measured per segment</td><td> ",dim(stravachaser::all_data_table_strava)[2],"</td>
+                              <td>Variables measured per segment</td><td> ",about_statistics$variables,"</td>
                            </tr>
                   </table>
   
