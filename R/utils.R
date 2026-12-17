@@ -120,6 +120,36 @@ calc_distance_city_stravasegments <- function(city = "London", radius = 3000){
   return(segment_indeces)
 }
 
+#' Segments with a leaderboard within a city radius
+#' 
+#' For the cities of the app the segments are pre-calculated (see
+#' \code{_dev/precalculate_city_distances.R}). In this case the large
+#' \code{all_data_table_strava} data set is not loaded at all, which saves
+#' several hundred MB of memory.
+#'
+#' @param city Name of the city
+#' @param radius Radius in m
+#' 
+#' @return The rows of \code{all_data_table_strava} within the radius that
+#'   have an average speed and a location
+city_segments <- function(city = "London", radius = 3000){
+  
+  precalculated <- city_segment_data[[city]]
+  if (!is.null(precalculated) && radius <= city_segment_max_radius) {
+    return(
+      precalculated[precalculated$city_distance <= radius, names(precalculated) != "city_distance"]
+    )
+  }
+  
+  segment_indeces <- calc_distance_city_stravasegments(city, radius) %>% intersect(
+    which(as.numeric(stravachaser::all_data_table_strava$average)>0)) %>%
+    intersect(
+      which(!is.na(stravachaser::all_data_table_strava$lng))
+    )
+  
+  return(stravachaser::all_data_table_strava[segment_indeces,])
+}
+
 #' Calculate the score for a given segment
 #' 
 #' SCORE is calculated as MEDIAN + ELEVATION_STATS * 0.5 * CLIMB

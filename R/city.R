@@ -45,38 +45,14 @@ city <- function(input, output, session) {
     input$radius*1000
   })
   
-  # Derive the Strava segments indeces within the radius
-  segment_indeces <- eventReactive({input$name
-    input$radius},{
-    
-    segment_indeces <- calc_distance_city_stravasegments(input$name, radius())
-    
-    segment_indeces <- segment_indeces %>% intersect(
-      which(as.numeric(stravachaser::all_data_table_strava$average)>0)) %>%
-      intersect(
-        which(!is.na(stravachaser::all_data_table_strava$lng))
-      )
-    
-    return(segment_indeces)
-  })
-  
   # Derive the data of the strava segments within the radius
-  segment_loc <- reactive(
-    return(stravachaser::all_data_table_strava[segment_indeces(),c("lng","lat","id","name")])
-  )
-  
   segment_data <- reactive({
-    output_table <- stravachaser::all_data_table_strava[segment_indeces(),]
+    output_table <- city_segments(input$name, radius())
     output_table$city_name <- input$name
     output_table$radius <- radius()
     
     return(output_table)
   })
-  
-  # Derive the # of segments within the radius
-  segment_nr <- reactive(
-    length(segment_indeces())
-  )
   
  # output$mytext <- renderText(paste0("You see ",segment_nr()," segments."))
   
